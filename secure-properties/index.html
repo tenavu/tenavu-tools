@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Secure Properties · mule-tools</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/tokens.css">
+<style>
+@font-face { font-family: "Source Sans 3"; src: url("/static/fonts/SourceSans3-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/static/fonts/SourceSans3-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: var(--ds-brand-light-bg);
+  --card: var(--ds-brand-light-card-bg);
+  --text: var(--ds-brand-light-text);
+  --muted: var(--ds-brand-light-text-muted);
+  --border: var(--ds-brand-light-border);
+  --accent: var(--ds-brand-light-accent);
+  --accent-text: var(--ds-brand-light-accent-text);
+  --on-accent: var(--ds-brand-light-on-accent);
+  --failure: var(--ds-brand-light-failure);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--ds-brand-dark-bg);
+    --card: var(--ds-brand-dark-card-bg);
+    --text: var(--ds-brand-dark-text);
+    --muted: var(--ds-brand-dark-text-muted);
+    --border: var(--ds-brand-dark-border);
+    --accent: var(--ds-brand-dark-accent);
+    --accent-text: var(--ds-brand-dark-accent-text);
+    --on-accent: var(--ds-brand-dark-on-accent);
+    --failure: var(--ds-brand-dark-failure);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--ds-brand-dark-bg);
+  --card: var(--ds-brand-dark-card-bg);
+  --text: var(--ds-brand-dark-text);
+  --muted: var(--ds-brand-dark-text-muted);
+  --border: var(--ds-brand-dark-border);
+  --accent: var(--ds-brand-dark-accent);
+  --accent-text: var(--ds-brand-dark-accent-text);
+  --on-accent: var(--ds-brand-dark-on-accent);
+  --failure: var(--ds-brand-dark-failure);
+}
+
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--ds-font-sans); }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+p.lead { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--ds-radius-block); padding: 16px; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+input, select, textarea {
+  width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: var(--ds-radius-small);
+  background: var(--bg); color: var(--text);
+}
+textarea { min-height: 80px; font-family: var(--ds-font-mono); font-size: 14px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+button {
+  font: inherit; font-weight: 700; padding: 9px 16px; cursor: pointer;
+  border-radius: var(--ds-radius-small); border: 1px solid var(--ink-border, var(--accent));
+  background: var(--accent); color: var(--on-accent);
+}
+button.secondary { background: transparent; color: var(--accent-text); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--text); }
+.check input { width: auto; }
+.output { margin-top: 16px; }
+.error { color: var(--failure); margin-top: 12px; font-size: 14px; min-height: 1em; }
+.note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+code { font-family: var(--ds-font-mono); font-size: 13px; }
+
+.brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
+.brand-mark { width: 28px; height: 28px; display: block; }
+.mark-ink { fill: var(--text); stroke: var(--text); }
+.mark-ring { fill: none; stroke: var(--text); stroke-width: 4.6; }
+.mark-dot { fill: var(--accent); }
+.site-footer { border-top: 1px solid var(--border); background: var(--card); margin-top: 32px; }
+.footer-grid { max-width: 640px; margin: 0 auto; padding: 32px 16px 16px; display: grid; gap: 24px; grid-template-columns: 1fr; }
+.footer-grid h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.footer-grid p, .footer-grid li { font-size: 14px; color: var(--text); margin: 0; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.footer-grid li span { display: block; color: var(--muted); font-size: 13px; }
+.footer-grid li a { color: var(--accent-text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.footer-brand p { color: var(--muted); margin-top: 8px; }
+.footer-legal { border-top: 1px solid var(--border); padding: 16px; text-align: center; }
+.footer-legal p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: 13px; }
+@media (min-width: 640px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <a href="/" class="brand-link" aria-label="mule-tools home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect class="mark-ink" x="5" y="3" width="5.5" height="26" rx="2.75"/>
+      <circle class="mark-ring" cx="17.5" cy="20.5" r="7.3"/>
+      <circle class="mark-dot" cx="27.5" cy="9" r="2.8"/>
+    </svg>
+    <span>mule-tools</span>
+  </a>
+  <h1 style="margin-top:16px">Mule Secure Properties</h1>
+  <p class="lead">Encrypt and decrypt values for MuleSoft Secure Configuration Properties. Runs entirely on your machine: the key and the value only travel to the local server at 127.0.0.1.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="operation">Operation</label>
+        <select id="operation">
+          <option value="encrypt">Encrypt</option>
+          <option value="decrypt">Decrypt</option>
+        </select>
+      </div>
+      <div>
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option>AES</option><option>Blowfish</option><option>DES</option><option>DESede</option><option>RC2</option><option>RCA</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option>CBC</option><option>CFB</option><option>ECB</option><option>OFB</option>
+        </select>
+      </div>
+      <div>
+        <label for="key">Key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <label for="value">Value</label>
+    <textarea id="value" spellcheck="false" autocomplete="off"></textarea>
+    <label class="check"><input id="randomIv" type="checkbox"> Use random IV (use-random-iv)</label>
+
+    <div class="actions">
+      <button id="run" type="button">Run</button>
+      <button id="clear" class="secondary" type="button">Clear</button>
+    </div>
+    <div id="error" class="error" role="alert"></div>
+
+    <div class="output">
+      <label for="result">Result</label>
+      <textarea id="result" readonly></textarea>
+    </div>
+  </div>
+
+  <p class="note">Encrypted output is wrapped as <code>![value]</code>, ready to paste into a properties file. The key must match the one the runtime receives (for example through <code>runtime.property</code>). The official jar does not accept the <code>#</code> character.</p>
+</main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="mark-ink" x="5" y="3" width="5.5" height="26" rx="2.75"/>
+            <circle class="mark-ring" cx="17.5" cy="20.5" r="7.3"/>
+            <circle class="mark-dot" cx="27.5" cy="9" r="2.8"/>
+          </svg>
+          <span>mule-tools</span>
+        </a>
+        <p>Unofficial developer tools for MuleSoft, built by the community and maintained by Bruno Souza.</p>
+      </div>
+
+      <div>
+        <h2>Secure Properties</h2>
+        <ul>
+          <li><span>Encrypt and decrypt</span> values in the <code>![value]</code> format used by the runtime.</li>
+          <li><span>Local only:</span> the server listens on 127.0.0.1 and nothing leaves your machine.</li>
+          <li><span>Official engine:</span> calls the MuleSoft Secure Properties Tool, unmodified.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>References</h2>
+        <ul>
+          <li><a href="https://docs.mulesoft.com/mule-runtime/latest/secure-configuration-properties">Secure Configuration Properties</a><span>MuleSoft documentation for the feature and the tool.</span></li>
+          <li><a href="https://brunosouzas.com">brunosouzas.com</a><span>The author's blog and notes.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>&copy; <span id="year">2026</span> brunosouzas. Not affiliated with or endorsed by MuleSoft.</p>
+    </div>
+  </footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
