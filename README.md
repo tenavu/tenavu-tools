@@ -1,6 +1,6 @@
-# mule-tools
+# tenavu-tools
 
-Unofficial developer tools for MuleSoft. This is a community project and is not affiliated with or endorsed by MuleSoft.
+Unofficial developer tools for MuleSoft, part of the [tenavu](https://github.com/tenavu) family (formerly `mule-tools`). This is a community project and is not affiliated with or endorsed by MuleSoft.
 
 Today it has one tool, **Secure Properties**. More tools may be added to this repository later.
 
@@ -51,8 +51,8 @@ export JAVA_HOME=/path/to/jdk-17
 1. Get the code:
 
    ```bash
-   git clone https://github.com/brunosouzas/mule-tools.git
-   cd mule-tools/secure-properties
+   git clone https://github.com/tenavu/tenavu-tools.git
+   cd tenavu-tools/secure-properties
    ```
 
    You do not need to download the jar yourself. The server does that on first run.
@@ -69,10 +69,10 @@ export JAVA_HOME=/path/to/jdk-17
 
 4. To stop the server, press `Ctrl+C` in the terminal.
 
-To use another port, set `MULE_TOOLS_PORT` before starting:
+To use another port, set `TENAVU_TOOLS_PORT` before starting:
 
 ```bash
-MULE_TOOLS_PORT=9000 python3 server.py
+TENAVU_TOOLS_PORT=9000 python3 server.py
 ```
 
 Then open http://127.0.0.1:9000.
@@ -86,7 +86,7 @@ The MuleSoft jar is not in this repository. On the first run, if `vendor/secure-
    ```text
    The MuleSoft Secure Properties Tool is not installed yet.
    Source: https://docs.mulesoft.com/mule-runtime/latest/_attachments/secure-properties-tool-j17.jar
-   It is downloaded from MuleSoft's documentation to: .../mule-tools/vendor/secure-properties-tool-j17.jar
+   It is downloaded from MuleSoft's documentation to: .../tenavu-tools/vendor/secure-properties-tool-j17.jar
    Download it now? [y/N]
    ```
 
@@ -98,7 +98,7 @@ The MuleSoft jar is not in this repository. On the first run, if `vendor/secure-
 Notes:
 
 - The confirmation needs a terminal. If you start the server from a script or an IDE run button without a terminal, it stops and tells you to run it in a terminal or to download the jar yourself.
-- If you prefer to download the jar yourself, get it from the source URL above and save it at `vendor/secure-properties-tool-j17.jar` (inside the `mule-tools` folder, next to `secure-properties`). The server checks the hash the same way.
+- If you prefer to download the jar yourself, get it from the source URL above and save it at `vendor/secure-properties-tool-j17.jar` (inside the `tenavu-tools` folder, next to `secure-properties`). The server checks the hash the same way.
 - The jar is ignored by Git (`vendor/` is in `.gitignore`), so it is never committed.
 
 ## Using the tool
@@ -141,7 +141,7 @@ java -cp vendor/secure-properties-tool-j17.jar com.mulesoft.tools.SecureProperti
   string encrypt Blowfish CBC mulesoft "some value to encrypt"
 ```
 
-Run it from the `mule-tools` folder. Do not add secrets to shell history if you can avoid it.
+Run it from the `tenavu-tools` folder. Do not add secrets to shell history if you can avoid it.
 
 ## Use the output in a Mule application
 
@@ -178,7 +178,7 @@ In your Mule application:
 | `The local server is not reachable` (in the page) | The server is not running, or you are on another port | Start `server.py` and check the port |
 | `The MuleSoft jar could not process the input` | Wrong key, algorithm or mode for this value. For decryption, this is the usual cause. | Check the three fields |
 | `The MuleSoft jar does not accept the # character` | `#` in the key or value | Use a key or value without `#` |
-| Port already in use | Another program uses 8765 | Use `MULE_TOOLS_PORT` |
+| Port already in use | Another program uses 8765 | Use `TENAVU_TOOLS_PORT` |
 
 ## Share it with colleagues
 
@@ -213,7 +213,7 @@ The tests need the jar in `vendor/`. They cover:
 ## Project layout
 
 ```text
-mule-tools/
+tenavu-tools/
 ├── README.md                  this file
 ├── LICENSE                    Apache License 2.0
 ├── NOTICE                     copyright and third-party notices
