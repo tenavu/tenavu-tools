@@ -224,7 +224,7 @@ tenavu-tools/
     ├── test_server.py         unit tests
     └── static/
         ├── app.js             page logic
-        ├── tokens.css         design tokens (the project's own copy)
+        ├── tokens.css         design tokens (only the ones the page uses)
         ├── favicon.svg        tenavu mark
         └── fonts/             Source Sans 3 and its licence
 ```
