@@ -1,6 +1,6 @@
 # tenavu-tools
 
-Unofficial developer tools for MuleSoft, part of the [tenavu](https://github.com/tenavu) family (formerly `mule-tools`). This is a community project and is not affiliated with or endorsed by MuleSoft.
+Unofficial developer tools for MuleSoft, part of the [tenavu](https://github.com/tenavu) family (formerly `mule-tools`). This is a community project and is not affiliated with or endorsed by Salesforce or MuleSoft.
 
 Today it has one tool, **Secure Properties**. More tools may be added to this repository later.
 
@@ -69,7 +69,7 @@ export JAVA_HOME=/path/to/jdk-17
 
 4. To stop the server, press `Ctrl+C` in the terminal.
 
-To use another port, set `TENAVU_TOOLS_PORT` before starting:
+To use another port, set `TENAVU_TOOLS_PORT` before starting (it was `MULE_TOOLS_PORT` before the rename, and the old name is no longer read):
 
 ```bash
 TENAVU_TOOLS_PORT=9000 python3 server.py
