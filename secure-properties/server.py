@@ -24,7 +24,7 @@ ALGORITHMS = {"AES", "Blowfish", "DES", "DESede", "RC2", "RCA"}
 MODES = {"CBC", "CFB", "ECB", "OFB"}
 MAX_BODY = 64 * 1024
 HOST = "127.0.0.1"
-PORT = int(os.environ.get("MULE_TOOLS_PORT", "8765"))
+PORT = int(os.environ.get("TENAVU_TOOLS_PORT", "8765"))
 
 # Only these static files are served; anything else is a 404.
 STATIC_FILES = {
@@ -61,7 +61,7 @@ def run_tool(operation, algorithm, mode, key, value, random_iv):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "mule-tools"
+    server_version = "tenavu-tools"
 
     def _send(self, status, payload, content_type="application/json; charset=utf-8"):
         body = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -180,7 +180,7 @@ def ensure_jar():
 def main():
     ensure_jar()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print("mule-tools running at http://%s:%d (Ctrl+C to stop)" % (HOST, PORT))
+    print("tenavu-tools running at http://%s:%d (Ctrl+C to stop)" % (HOST, PORT))
     try:
         server.serve_forever()
     except KeyboardInterrupt:

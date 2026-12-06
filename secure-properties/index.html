@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mule Secure Properties · mule-tools</title>
+<title>Secure Properties · tenavu-tools</title>
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link rel="stylesheet" href="/static/tokens.css">
 <style>
@@ -20,6 +20,7 @@
   --accent-text: var(--ds-brand-light-accent-text);
   --on-accent: var(--ds-brand-light-on-accent);
   --failure: var(--ds-brand-light-failure);
+  --mark: #0B6E75;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -32,6 +33,7 @@
     --accent-text: var(--ds-brand-dark-accent-text);
     --on-accent: var(--ds-brand-dark-on-accent);
     --failure: var(--ds-brand-dark-failure);
+    --mark: #55C2C9;
   }
 }
 :root[data-theme="dark"] {
@@ -44,6 +46,7 @@
   --accent-text: var(--ds-brand-dark-accent-text);
   --on-accent: var(--ds-brand-dark-on-accent);
   --failure: var(--ds-brand-dark-failure);
+  --mark: #55C2C9;
 }
 
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--ds-font-sans); }
@@ -78,8 +81,7 @@ code { font-family: var(--ds-font-mono); font-size: 13px; }
 
 .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
 .brand-mark { width: 28px; height: 28px; display: block; }
-.mark-ink { fill: var(--text); stroke: var(--text); }
-.mark-ring { fill: none; stroke: var(--text); stroke-width: 4.6; }
+.mark-t { fill: none; stroke: var(--mark); stroke-linecap: round; stroke-linejoin: round; }
 .mark-dot { fill: var(--accent); }
 .site-footer { border-top: 1px solid var(--border); background: var(--card); margin-top: 32px; }
 .footer-grid { max-width: 640px; margin: 0 auto; padding: 32px 16px 16px; display: grid; gap: 24px; grid-template-columns: 1fr; }
@@ -97,15 +99,15 @@ code { font-family: var(--ds-font-mono); font-size: 13px; }
 </head>
 <body>
 <main>
-  <a href="/" class="brand-link" aria-label="mule-tools home">
+  <a href="/" class="brand-link" aria-label="tenavu-tools home">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect class="mark-ink" x="5" y="3" width="5.5" height="26" rx="2.75"/>
-      <circle class="mark-ring" cx="17.5" cy="20.5" r="7.3"/>
+      <path class="mark-t" d="M11.5 5.75 V21.5 Q11.5 27.35 17.4 27.35 H18.6" stroke-width="5.5"/>
+      <path class="mark-t" d="M7.5 13.2 H18" stroke-width="4.6"/>
       <circle class="mark-dot" cx="27.5" cy="9" r="2.8"/>
     </svg>
-    <span>mule-tools</span>
+    <span>tenavu-tools</span>
   </a>
-  <h1 style="margin-top:16px">Mule Secure Properties</h1>
+  <h1 style="margin-top:16px">Secure Properties</h1>
   <p class="lead">Encrypt and decrypt values for MuleSoft Secure Configuration Properties. Runs entirely on your machine: the key and the value only travel to the local server at 127.0.0.1.</p>
 
   <div class="card">
@@ -160,13 +162,13 @@ code { font-family: var(--ds-font-mono); font-size: 13px; }
       <div class="footer-brand">
         <a href="/" class="brand-link">
           <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <rect class="mark-ink" x="5" y="3" width="5.5" height="26" rx="2.75"/>
-            <circle class="mark-ring" cx="17.5" cy="20.5" r="7.3"/>
+            <path class="mark-t" d="M11.5 5.75 V21.5 Q11.5 27.35 17.4 27.35 H18.6" stroke-width="5.5"/>
+            <path class="mark-t" d="M7.5 13.2 H18" stroke-width="4.6"/>
             <circle class="mark-dot" cx="27.5" cy="9" r="2.8"/>
           </svg>
-          <span>mule-tools</span>
+          <span>tenavu-tools</span>
         </a>
-        <p>Unofficial developer tools for MuleSoft, built by the community and maintained by Bruno Souza.</p>
+        <p>Unofficial developer tools for MuleSoft, built by the community and part of the tenavu family.</p>
       </div>
 
       <div>
@@ -182,13 +184,13 @@ code { font-family: var(--ds-font-mono); font-size: 13px; }
         <h2>References</h2>
         <ul>
           <li><a href="https://docs.mulesoft.com/mule-runtime/latest/secure-configuration-properties">Secure Configuration Properties</a><span>MuleSoft documentation for the feature and the tool.</span></li>
-          <li><a href="https://brunosouzas.com">brunosouzas.com</a><span>The author's blog and notes.</span></li>
+          <li><a href="https://github.com/tenavu">tenavu</a><span>The family of open-source building blocks for Mule 4.</span></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-legal">
-      <p>&copy; <span id="year">2026</span> brunosouzas. Not affiliated with or endorsed by MuleSoft.</p>
+      <p>&copy; <span id="year">2026</span> Bruno Souza &middot; part of tenavu. Not affiliated with or endorsed by MuleSoft.</p>
     </div>
   </footer>
 <script src="/static/app.js"></script>

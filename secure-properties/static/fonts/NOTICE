@@ -1,15 +1,7 @@
-@brunosouzas/design-system
-Copyright Bruno Souza. Licensed under the Apache License, Version 2.0 (LICENSE).
+Fonts shipped with tenavu-tools
 
-This package ships third-party font files, unmodified, in fonts/:
-
-- Source Sans 3, release 3.052R (SourceSans3-Regular.ttf, SourceSans3-Bold.ttf,
-  SourceSans3-Black.ttf), from https://github.com/adobe-fonts/source-sans
-- Source Code Pro, release 2.042R (SourceCodePro-Regular.ttf,
-  SourceCodePro-Bold.ttf), from https://github.com/adobe-fonts/source-code-pro
-- Source Serif 4, release 4.005R (SourceSerif4-Bold.ttf), from
-  https://github.com/adobe-fonts/source-serif
+Source Sans 3 (SourceSans3-Regular.ttf, SourceSans3-Bold.ttf), unmodified, from
+https://github.com/adobe-fonts/source-sans
 
 Copyright Adobe, with Reserved Font Name 'Source'. Licensed under the SIL Open
-Font License, Version 1.1: fonts/OFL.txt. The cover command embeds a subset of
-these faces in the SVG files it writes (an embedded document font, OFL-FAQ 1.12).
+Font License, Version 1.1: OFL.txt.
