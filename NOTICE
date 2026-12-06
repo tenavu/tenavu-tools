@@ -9,3 +9,4 @@ Third-party material:
 - This project is not affiliated with or endorsed by MuleSoft.
 - Mule and MuleSoft are trademarks of Salesforce, Inc., used here only to say what this project works with.
 - The project was named mule-tools until 2026-12-06.
+- The tenavu mark (secure-properties/static/favicon.svg and the mark in index.html) is not under the Apache License 2.0; see https://github.com/tenavu/.github/blob/main/TRADEMARKS.md.

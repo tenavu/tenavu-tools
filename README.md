@@ -224,8 +224,8 @@ tenavu-tools/
     ├── test_server.py         unit tests
     └── static/
         ├── app.js             page logic
-        ├── tokens.css         design tokens (copied from the author's design system)
-        ├── favicon.svg        brand symbol
+        ├── tokens.css         design tokens (the project's own copy)
+        ├── favicon.svg        tenavu mark
         └── fonts/             Source Sans 3 and its licence
 ```
 
@@ -242,6 +242,7 @@ tenavu-tools/
 
 This project is licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-- `secure-properties/static/tokens.css` and `secure-properties/static/favicon.svg`: design tokens and the brand symbol from the author's design system and site.
+- `secure-properties/static/tokens.css`: design tokens, under the Apache License 2.0 like the rest of the code.
+- `secure-properties/static/favicon.svg` and the mark in `index.html`: the tenavu mark. It is **not** under the Apache License 2.0; see the tenavu [trademarks](https://github.com/tenavu/.github/blob/main/TRADEMARKS.md).
 - `secure-properties/static/fonts/`: Source Sans 3, under the SIL Open Font License 1.1 (`OFL.txt` in that folder).
 - The MuleSoft Secure Properties Tool is **not** part of this repository. It is downloaded from MuleSoft's documentation at the user's request, and it remains subject to MuleSoft's own terms.

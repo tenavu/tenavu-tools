@@ -20,6 +20,7 @@
   --accent-text: var(--ds-brand-light-accent-text);
   --on-accent: var(--ds-brand-light-on-accent);
   --failure: var(--ds-brand-light-failure);
+  --mark: #0B6E75;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -32,6 +33,7 @@
     --accent-text: var(--ds-brand-dark-accent-text);
     --on-accent: var(--ds-brand-dark-on-accent);
     --failure: var(--ds-brand-dark-failure);
+    --mark: #55C2C9;
   }
 }
 :root[data-theme="dark"] {
@@ -44,6 +46,7 @@
   --accent-text: var(--ds-brand-dark-accent-text);
   --on-accent: var(--ds-brand-dark-on-accent);
   --failure: var(--ds-brand-dark-failure);
+  --mark: #55C2C9;
 }
 
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--ds-font-sans); }
@@ -78,7 +81,7 @@ code { font-family: var(--ds-font-mono); font-size: 13px; }
 
 .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
 .brand-mark { width: 28px; height: 28px; display: block; }
-.mark-t { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+.mark-t { fill: none; stroke: var(--mark); stroke-linecap: round; stroke-linejoin: round; }
 .mark-dot { fill: var(--accent); }
 .site-footer { border-top: 1px solid var(--border); background: var(--card); margin-top: 32px; }
 .footer-grid { max-width: 640px; margin: 0 auto; padding: 32px 16px 16px; display: grid; gap: 24px; grid-template-columns: 1fr; }
@@ -187,7 +190,7 @@ code { font-family: var(--ds-font-mono); font-size: 13px; }
     </div>
 
     <div class="footer-legal">
-      <p>&copy; <span id="year">2026</span> tenavu. Not affiliated with or endorsed by MuleSoft.</p>
+      <p>&copy; <span id="year">2026</span> Bruno Souza &middot; part of tenavu. Not affiliated with or endorsed by MuleSoft.</p>
     </div>
   </footer>
 <script src="/static/app.js"></script>
